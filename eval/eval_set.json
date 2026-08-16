@@ -1,0 +1,77 @@
+[
+  {
+    "id": "Q1",
+    "type": "single_hop",
+    "question": "What does design input DI-03 require regarding air-in-line detection?",
+    "expected_node_ids": ["DI-03"]
+  },
+  {
+    "id": "Q2",
+    "type": "single_hop",
+    "question": "What is the minimum battery runtime requirement for the pump?",
+    "expected_node_ids": ["DI-05"]
+  },
+  {
+    "id": "Q3",
+    "type": "multi_hop",
+    "question": "What risk does DI-01 mitigate, and has that design input's design output been verified?",
+    "expected_node_ids": ["DI-01", "RISK-01", "DO-01", "VER-01"]
+  },
+  {
+    "id": "Q4",
+    "type": "multi_hop",
+    "question": "Which standard governs the embedded control software design input, and what verification evidence exists for it?",
+    "expected_node_ids": ["DI-07", "STD-03", "DO-07", "VER-07"]
+  },
+  {
+    "id": "Q5",
+    "type": "gap_detection",
+    "question": "Has the design output for the hardware watchdog design input (DI-08) been verified?",
+    "expected_node_ids": ["DI-08", "DO-08"],
+    "gap_keywords": ["no", "not verified", "missing", "unverified", "has not", "no verification", "not been verified"]
+  },
+  {
+    "id": "Q6",
+    "type": "gap_detection",
+    "question": "Is there validation evidence for user need UN-06 (software reliability)?",
+    "expected_node_ids": ["UN-06"],
+    "gap_keywords": ["no", "not validated", "missing", "has not", "no validation", "not been validated", "lack"]
+  },
+  {
+    "id": "Q7",
+    "type": "aggregation",
+    "question": "Which user needs currently lack validation evidence?",
+    "expected_node_ids": ["UN-06", "UN-08"]
+  },
+  {
+    "id": "Q8",
+    "type": "aggregation",
+    "question": "Which design outputs have no verification recorded?",
+    "expected_node_ids": ["DO-08"]
+  },
+  {
+    "id": "Q9",
+    "type": "cross_entity",
+    "question": "Compare the verification status of the air-in-line sensor (DI-03) and the hardware watchdog (DI-08).",
+    "expected_node_ids": ["DI-03", "DO-03", "VER-03", "DI-08", "DO-08"]
+  },
+  {
+    "id": "Q10",
+    "type": "single_hop",
+    "question": "What hazard is RISK-03 associated with and what is its severity?",
+    "expected_node_ids": ["RISK-03"]
+  },
+  {
+    "id": "Q11",
+    "type": "gap_detection",
+    "question": "Does DI-09 (housing and disinfection requirement) have an associated risk documented in the risk file?",
+    "expected_node_ids": ["DI-09"],
+    "gap_keywords": ["no", "not linked", "no risk", "none", "not documented", "unlinked", "—"]
+  },
+  {
+    "id": "Q12",
+    "type": "multi_hop",
+    "question": "What clinical validation was performed related to the low-battery alarm requirement (DI-06), and under which user need was it validated?",
+    "expected_node_ids": ["DI-06", "UN-05", "VAL-05"]
+  }
+]

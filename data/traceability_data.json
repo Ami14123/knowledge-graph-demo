@@ -1,0 +1,75 @@
+{
+  "standards": [
+    {"id": "STD-01", "name": "IEC 60601-1", "description": "General requirements for basic safety and essential performance of medical electrical equipment."},
+    {"id": "STD-02", "name": "IEC 60601-2-24", "description": "Particular requirements for infusion pumps and controllers."},
+    {"id": "STD-03", "name": "IEC 62304", "description": "Medical device software - software life cycle processes."},
+    {"id": "STD-04", "name": "ISO 14971", "description": "Application of risk management to medical devices."}
+  ],
+
+  "risks": [
+    {"id": "RISK-01", "hazard": "Free-flow / uncontrolled infusion", "severity": "Critical", "cause": "Set mis-loaded into pump mechanism without occlusion of free flow."},
+    {"id": "RISK-02", "hazard": "Occlusion not detected", "severity": "Serious", "cause": "Downstream line occlusion not sensed, causing under-infusion."},
+    {"id": "RISK-03", "hazard": "Air-in-line delivered to patient", "severity": "Serious", "cause": "Air bubble in tubing not detected by sensor."},
+    {"id": "RISK-04", "hazard": "Incorrect dose rate programmed", "severity": "Critical", "cause": "Use error during rate entry on touchscreen UI."},
+    {"id": "RISK-05", "hazard": "Battery depletion during use", "severity": "Moderate", "cause": "Loss of AC power without adequate battery runtime or low-battery warning."},
+    {"id": "RISK-06", "hazard": "Software failure causing incorrect delivery", "severity": "Critical", "cause": "Latent software defect in infusion control loop."}
+  ],
+
+  "user_needs": [
+    {"id": "UN-01", "text": "The pump shall prevent uncontrolled (free-flow) delivery of fluid to the patient when the administration set is removed."},
+    {"id": "UN-02", "text": "The pump shall detect downstream occlusions and alert the clinician promptly."},
+    {"id": "UN-03", "text": "The pump shall detect air-in-line and stop infusion before delivering a clinically significant air bolus."},
+    {"id": "UN-04", "text": "Clinicians shall be able to program and verify an infusion rate quickly and with minimal risk of entry error."},
+    {"id": "UN-05", "text": "The pump shall continue operating on battery for a clinically useful duration during transport or power loss."},
+    {"id": "UN-06", "text": "The pump's embedded software shall reliably control infusion delivery without unintended behavior."},
+    {"id": "UN-07", "text": "The pump shall be usable in a typical hospital ward and ICU environment by trained nursing staff."},
+    {"id": "UN-08", "text": "The pump shall withstand routine cleaning and disinfection without degradation of function."}
+  ],
+
+  "design_inputs": [
+    {"id": "DI-01", "text": "The pump mechanism shall incorporate an anti-free-flow clamp that automatically closes the set when the door is opened or set is removed.", "user_need": "UN-01", "risk": "RISK-01", "standard": "STD-02"},
+    {"id": "DI-02", "text": "The pump shall detect downstream occlusion pressure exceeding a configurable threshold within 5 seconds and issue a high-priority alarm.", "user_need": "UN-02", "risk": "RISK-02", "standard": "STD-02"},
+    {"id": "DI-03", "text": "The pump shall include an ultrasonic air-in-line sensor detecting air boluses greater than 50 microliters and stop infusion within 2 seconds of detection.", "user_need": "UN-03", "risk": "RISK-03", "standard": "STD-02"},
+    {"id": "DI-04", "text": "The user interface shall require dual confirmation (rate entry plus explicit confirm step) before starting an infusion with a rate change greater than 20%.", "user_need": "UN-04", "risk": "RISK-04", "standard": "STD-01"},
+    {"id": "DI-05", "text": "The internal battery shall provide a minimum of 4 hours of continuous operation at maximum flow rate from full charge.", "user_need": "UN-05", "risk": "RISK-05", "standard": "STD-01"},
+    {"id": "DI-06", "text": "The pump shall issue a low-battery alarm at 30 minutes remaining runtime.", "user_need": "UN-05", "risk": "RISK-05", "standard": "STD-01"},
+    {"id": "DI-07", "text": "Embedded control software shall be developed and verified in accordance with IEC 62304 Class C software safety classification.", "user_need": "UN-06", "risk": "RISK-06", "standard": "STD-03"},
+    {"id": "DI-08", "text": "The infusion control loop shall include an independent hardware watchdog that halts fluid delivery if software fails to respond within 500ms.", "user_need": "UN-06", "risk": "RISK-06", "standard": "STD-03"},
+    {"id": "DI-09", "text": "The device housing and touchscreen shall withstand disinfection with 70% isopropyl alcohol and hospital-grade quaternary ammonium wipes for 500 cycles without functional degradation.", "user_need": "UN-08", "risk": null, "standard": "STD-01"},
+    {"id": "DI-10", "text": "The user interface font size, contrast, and alarm indicators shall be legible at 1 meter under standard ward lighting conditions.", "user_need": "UN-07", "risk": "RISK-04", "standard": "STD-01"}
+  ],
+
+  "design_outputs": [
+    {"id": "DO-01", "text": "Mechanical drawing: Anti-free-flow clamp assembly, Rev C", "design_input": "DI-01"},
+    {"id": "DO-02", "text": "Pressure sensor firmware module: occlusion_detect.c v2.3", "design_input": "DI-02"},
+    {"id": "DO-03", "text": "Ultrasonic air sensor hardware spec + driver module: air_sense_drv.c v1.5", "design_input": "DI-03"},
+    {"id": "DO-04", "text": "UI software module: rate_confirm_dialog.c v3.1", "design_input": "DI-04"},
+    {"id": "DO-05", "text": "Battery pack electrical spec + charge controller design, Rev B", "design_input": "DI-05"},
+    {"id": "DO-06", "text": "Power management firmware: battery_monitor.c v1.2", "design_input": "DI-06"},
+    {"id": "DO-07", "text": "Software Requirements Specification & SDLC documentation package (IEC 62304 Class C)", "design_input": "DI-07"},
+    {"id": "DO-08", "text": "Hardware watchdog circuit schematic, Rev A + watchdog_service.c v1.0", "design_input": "DI-08"},
+    {"id": "DO-09", "text": "Housing material spec: polycarbonate blend PC-HT450, IP22 enclosure drawing", "design_input": "DI-09"},
+    {"id": "DO-10", "text": "UI style guide: font/contrast/alarm iconography specification v2.0", "design_input": "DI-10"}
+  ],
+
+  "verifications": [
+    {"id": "VER-01", "text": "Bench test: door-open free-flow test per IEC 60601-2-24 Cl. 201.11 - measured flow rate with set removed and door open across 30 units.", "design_output": "DO-01", "result": "Pass", "date": "2026-03-12"},
+    {"id": "VER-02", "text": "Occlusion detection timing test: induced occlusion at 5 pressure levels, measured alarm latency (n=60 trials).", "design_output": "DO-02", "result": "Pass", "date": "2026-03-18"},
+    {"id": "VER-03", "text": "Air-in-line bench test: injected calibrated air boluses (25-200 microliters), verified detection and stop time.", "design_output": "DO-03", "result": "Pass", "date": "2026-03-20"},
+    {"id": "VER-04", "text": "UI usability bench verification: confirm dual-confirmation dialog blocks >20% rate change without explicit confirm (n=15 test scripts).", "design_output": "DO-04", "result": "Pass", "date": "2026-03-25"},
+    {"id": "VER-05", "text": "Battery runtime test: continuous max-flow discharge test from full charge, 10 units, ambient 23C.", "design_output": "DO-05", "result": "Pass", "date": "2026-04-02"},
+    {"id": "VER-06", "text": "Low-battery alarm timing verification across 10 discharge cycles.", "design_output": "DO-06", "result": "Pass", "date": "2026-04-03"},
+    {"id": "VER-07", "text": "Software unit, integration, and system-level test execution per IEC 62304 Class C test plan; static analysis (MISRA-C) report.", "design_output": "DO-07", "result": "Pass", "date": "2026-04-10"},
+    {"id": "VER-09", "text": "Cleaning/disinfection durability test: 500-cycle wipe-down per housing spec, functional check every 50 cycles.", "design_output": "DO-09", "result": "In Progress", "date": null},
+    {"id": "VER-10", "text": "Photometric legibility test: font size/contrast measurement at 1m under 300-500 lux ward lighting.", "design_output": "DO-10", "result": "Pass", "date": "2026-04-15"}
+  ],
+
+  "validations": [
+    {"id": "VAL-01", "text": "Simulated-use human factors validation study (n=20 nurses): free-flow prevention, door-open handling scenario.", "user_need": "UN-01", "result": "Pass", "date": "2026-05-05"},
+    {"id": "VAL-02", "text": "Simulated-use validation: occlusion alarm recognition and response time, ICU and ward scenarios (n=20 clinicians).", "user_need": "UN-02", "result": "Pass", "date": "2026-05-06"},
+    {"id": "VAL-03", "text": "Simulated-use validation: air-in-line alarm clinician response study (n=20 clinicians).", "user_need": "UN-03", "result": "Pass", "date": "2026-05-06"},
+    {"id": "VAL-04", "text": "Human factors summative usability study: rate programming task success/error rates (n=30 participants per IEC 62366-1).", "user_need": "UN-04", "result": "Pass", "date": "2026-05-20"},
+    {"id": "VAL-05", "text": "Clinical simulation: battery runtime and low-battery alarm adequacy during simulated transport scenario.", "user_need": "UN-05", "result": "Pass", "date": "2026-05-22"},
+    {"id": "VAL-06", "text": "Simulated ward-environment usability validation covering lighting, workflow interruptions, multi-pump setups.", "user_need": "UN-07", "result": "Not Started", "date": null}
+  ]
+}
